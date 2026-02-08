@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===============================
+   GLOBAL THEME BEHAVIOUR
+================================ */
+
+html,
+body {
+  @apply transition-colors duration-300;
+}
+
+/* Better focus outline */
+* {
+  outline-color: theme(colors.indigo.500);
+}
+
+/* ===============================
+   THEME TOKENS (DATA-THEME BASED)
+================================ */
+
+/* 🌙 DARK THEME */
+:root[data-theme="dark"] {
+  --bg-app: #0b1020;
+  --bg-surface: #141b34;
+  --bg-input: #0f1730;
+
+  --border: rgba(255, 255, 255, 0.1);
+
+  --text-primary: #e5e7eb;
+  --text-secondary: #9ca3af;
+
+  --gradient-primary: linear-gradient(135deg, #4f6cff, #a855f7);
+
+  --scrollbar: rgba(139, 92, 246, 0.5);
+}
+
+/* ☀️ LIGHT THEME */
+:root[data-theme="light"] {
+  --bg-app: #eef1ff;
+  --bg-surface: #ffffff;
+  --bg-input: #ffffff;
+
+  --border: rgba(99, 102, 241, 0.35);
+
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+
+  --gradient-primary: linear-gradient(135deg, #4f6cff, #a855f7);
+
+  --scrollbar: rgba(99, 102, 241, 0.4);
+}
+
+/* ===============================
+   REUSABLE UI HELPERS
+================================ */
+
+/* Input fields */
+.input {
+  @apply rounded-xl px-4 py-3 text-sm placeholder:text-gray-400
+  focus:outline-none focus:ring-2 focus:ring-indigo-500;
+
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+/* Glass / Card container */
+.glass-card {
+  @apply rounded-3xl p-6 backdrop-blur-xl shadow-xl;
+
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+/* Stat cards */
+.stat-card {
+  @apply rounded-2xl p-5 transition-transform duration-200 hover:-translate-y-1;
+
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+/* ===============================
+   SCROLLBAR
+================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 999px;
+}
